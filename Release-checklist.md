@@ -11,3 +11,14 @@ Packaging:
 
 * update on conda-forge should be done automatically once the github release is made
 * PyPI is already done by workflow
+* Manually download the aarch64 wheels from CircleCI and upload those to PyPI using twine:
+
+  ```
+  mkdir wheelhouse
+  cd wheelhouse
+  curl https://circleci.com/api/v1.1/project/github/geopandas/pyogrio/latest/artifacts \
+     | grep -o 'https://[^"]*' \
+     | wget --input-file -
+  twine upload *
+  # twine upload * --repository pyogrio # if you configured .pypirc to use specific token for pyogrio
+  ```
