@@ -11,6 +11,3 @@ Packaging:
 
 * update on conda-forge should be done automatically once the GitHub release is made
 * PyPI is already done by workflow
-
-
-CircleCI now requires a token to download assets.  Sign in to CircleCI, then go to account settings and create an API token.  This is appended to the URL as `<your token>` below.
