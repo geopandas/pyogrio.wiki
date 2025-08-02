@@ -11,21 +11,6 @@ Packaging:
 
 * update on conda-forge should be done automatically once the GitHub release is made
 * PyPI is already done by workflow
-* wheels are manually downloaded from CircleCI and uploaded to PyPI.
+
 
 CircleCI now requires a token to download assets.  Sign in to CircleCI, then go to account settings and create an API token.  This is appended to the URL as `<your token>` below.
-
-
-Manually download the aarch64 wheels from CircleCI and upload those to PyPI using twine:
-
-  ```
-  mkdir wheelhouse
-  cd wheelhouse
-  curl "https://circleci.com/api/v1.1/project/github/geopandas/pyogrio/latest/artifacts?circle-token=<your token>" \
-     | grep -o 'https://[^"]*' \
-     | wget --input-file -
-  twine upload *
-  # twine upload * --repository pyogrio # if you configured .pypirc to use specific token for pyogrio
-  ```
-
-Note: because trusted publishing is setup for PyPI from GitHub, PyPI will likely send out an email to all PyPI project participants stating that trusted publishing is setup but a private token was used to upload to PyPI.  This can safely be ignored.
